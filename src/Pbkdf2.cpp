@@ -13,7 +13,7 @@ namespace
     std::vector<uint8_t>
     F(std::function<std::vector<uint8_t>(const std::vector<uint8_t>&, const std::vector<uint8_t>&)>
           pref,
-      std::vector<uint8_t>& password, std::vector<uint8_t>& salt, size_t c, size_t i) {
+      const std::vector<uint8_t>& password, const std::vector<uint8_t>& salt, size_t c, size_t i) {
         std::vector<uint8_t> saltWithBlockIndex(salt);
         saltWithBlockIndex.push_back((i >> 24) & 0xFF);
         saltWithBlockIndex.push_back((i >> 16) & 0xFF);
@@ -37,8 +37,8 @@ namespace Pbkdf2
     std::vector<uint8_t> Pbkdf2(std::function<std::vector<uint8_t>(const std::vector<uint8_t>&,
                                                                    const std::vector<uint8_t>&)>
                                     prf,
-                                std::vector<uint8_t>& password, std::vector<uint8_t>& salt,
-                                size_t c, size_t dkLen) {
+                                const std::vector<uint8_t>& password,
+                                const std::vector<uint8_t>& salt, size_t c, size_t dkLen) {
         std::vector<uint8_t> dKey;
         dKey.reserve(dkLen);
         const size_t hLen = prf(password, salt).size();

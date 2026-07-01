@@ -31,9 +31,10 @@ namespace Pbkdf2
      * @return
      *      The generated derived key is returned.
      */
-    std::vector<uint8_t> Pbkdf2(
-        std::fuction<std::vector<uint8_t>(const std::vector<uint8_t>&, const std::vector<uint8_t>&)>
-            prf,
-        std::vector<uint8_t>& password, std::vector<uint8_t>& salt, size_t c, size_t dkLen);
+    std::vector<uint8_t> Pbkdf2(std::function<std::vector<uint8_t>(const std::vector<uint8_t>&,
+                                                                   const std::vector<uint8_t>&)>
+                                    prf,
+                                const std::vector<uint8_t>& password,
+                                const std::vector<uint8_t>& salt, size_t c, size_t dkLen);
 }  // namespace Pbkdf2
 #endif /* PBKDF2_HPP */
