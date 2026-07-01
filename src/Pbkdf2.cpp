@@ -48,12 +48,10 @@ namespace Pbkdf2
             const auto block = F(prf, password, salt, c, i);
             dKey.insert(dKey.end(), block.begin(), block.end());
         }
-        const size_t r = dkLen - (l - 1) * hLen;
-        if (r > 0)
-        {
-            const auto T = F(prf, password, salt, c, l);
-            dKey.insert(dKey.end(), T.begin(), T.begin() + r);
-        }
+
+        if (dKey.size() > dkLen)
+        { dKey.resize(dkLen); }
+
         return dKey;
     }
 }  // namespace Pbkdf2
