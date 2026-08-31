@@ -18,12 +18,12 @@ namespace
         saltWithBlockIndex.push_back((i >> 24) & 0xFF);
         saltWithBlockIndex.push_back((i >> 16) & 0xFF);
         saltWithBlockIndex.push_back((i >> 8) & 0xFF);
-        saltWithBlockindex.push_back(i & 0xFF);
+        saltWithBlockIndex.push_back(i & 0xFF);
         std::vector<uint8_t> dk = pref(password, saltWithBlockIndex);
         std::vector<uint8_t> u(dk);
         for (size_t j = 1; j < c; ++j)
         {
-            stad::vector<uint8_t> uPrev = u;
+            std::vector<uint8_t> uPrev = u;
             u = pref(password, uPrev);
             for (size_t k = 0; k < dk.size(); ++k)
             { dk[k] ^= u[k]; }
